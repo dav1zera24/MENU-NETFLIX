@@ -1,0 +1,109 @@
+:root {
+  --primary: #e50914; /* Vermelho Netflix */
+  --bg: #000000;
+  --card: #181818;
+  --text: #ffffff;
+  --gray: #808080;
+}
+
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+  margin: 0;
+}
+
+.navbar { 
+  display: flex; 
+  align-items: center; 
+  padding: 1rem 4%; 
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+  gap: 20px; 
+}
+
+.logo { color: var(--primary); font-size: 1.5rem; }
+
+.menu-toggle { 
+  background: none; 
+  color: white; 
+  border: none; 
+  font-size: 1.5rem; 
+  cursor: pointer; 
+}
+
+.side-menu { 
+  list-style: none; 
+  background: var(--card); 
+  padding: 1rem; 
+  margin: 0;
+  border-left: 4px solid var(--primary);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.side-menu li { padding: 10px; border-bottom: 1px solid #333; cursor: pointer; }
+.side-menu li:hover { color: var(--primary); }
+
+.content { padding: 2rem 4%; }
+
+.tab-buttons { border-bottom: 2px solid #333; margin-bottom: 20px; }
+
+.tab-buttons button { 
+  background: none; 
+  border: none; 
+  color: var(--gray); 
+  padding: 10px 20px; 
+  cursor: pointer; 
+  font-size: 1rem;
+  position: relative;
+}
+
+.tab-buttons button.active { 
+  color: white; 
+  font-weight: bold; 
+}
+
+.tab-buttons button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+}
+
+.divider { border: 0; height: 1px; background: #333; margin: 40px 0; }
+
+.accordion-item { 
+  background: var(--card); 
+  margin-bottom: 8px; 
+  border-radius: 4px; 
+  overflow: hidden; 
+}
+
+.accordion-header { 
+  padding: 20px; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  cursor: pointer; 
+  font-size: 1.1rem;
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #222;
+}
+
+.accordion-item.open .accordion-body {
+  max-height: 200px;
+}
+
+.accordion-content { padding: 20px; color: var(--gray); line-height: 1.5; }
